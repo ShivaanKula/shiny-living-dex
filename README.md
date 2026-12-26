@@ -6,6 +6,6 @@ A personal collection snapshot with shiny box sprites, game comparisons and rank
 
 [Jersey 10](https://github.com/google/fonts/tree/main/ofl/jersey10) by The Soft Type Project Authors, licensed under the [SIL Open Font License](Jersey10-OFL.txt).
 
-Game logos from [Pokémon HOME](https://home.pokemon.com/en-us/move/).
+Compatibility badges use the [Terastal mark](https://bulbapedia.bulbagarden.net/wiki/Origin_mark) and the [Z-A monogram](https://home.pokemon.com/en-us/move/) as references.
 
 Sprites from [PokéSprite v2](https://github.com/darknesspwnsu/pokesprite-v2) and [PokéSprite](https://github.com/msikma/pokesprite). Encounter data includes [PokéAPI](https://github.com/PokeAPI/pokeapi) and [Serebii](https://www.serebii.net/). Additional credits and method references appear in the guide. Pokémon and related artwork belong to their respective owners. Unofficial fan project.
