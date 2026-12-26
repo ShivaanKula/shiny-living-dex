@@ -1,41 +1,43 @@
 @media screen {
   :root {
     color-scheme: dark;
-    --base: #0a121e;
-    --panel: #121f30;
-    --raised: #1c2c40;
-    --line: #34495f;
-    --text: #eef5ff;
-    --quiet: #b1c2d6;
+    --base: #000000;
+    --panel: #101010;
+    --raised: #1b1b1b;
+    --line: #383838;
+    --text: #f5f5f5;
+    --quiet: #bfbfbf;
     --mint: #89ebcc;
     background: var(--base);
     accent-color: var(--mint);
   }
   body, nav, .controls { background: var(--base); color: var(--text) }
-  header, .sitenav { background: #101d2e }
+  header, .sitenav { background: var(--base) }
+  .meter { background: #383838 }
+  .progress span, header p { color: #dedede }
   .sitenav a[aria-current], .sitenav a:hover { background: var(--mint); color: var(--base) }
   a, .tag, .cards b, .routes summary { color: var(--mint) }
   .subtitle, small, footer, #info, section .line span, .key span.note, .num { color: var(--quiet) }
   header small { color: var(--mint) }
-  button, input, select, .key button { background: var(--raised); color: var(--text); border-color: #506680 }
+  button, input, select, .key button { background: var(--raised); color: var(--text); border-color: #505050 }
   input::placeholder { color: var(--quiet); opacity: 1 }
   button:hover, .slot:hover, article.best { border-color: var(--mint) }
   .tools { background: var(--panel); box-shadow: 0 3px 12px #0004 }
   .tools button[aria-pressed=true] { background: var(--mint); color: var(--base); border-color: var(--mint) }
   .key button[aria-pressed=true], #family .slot[aria-current=true] { box-shadow: 0 0 0 2px var(--mint); outline: none }
-  .owned { --tone: #89ebcc; --tint: #123530; --edge: #295a52 }
-  .evolve { --tone: #d9baff; --tint: #302444; --edge: #554172 }
-  .missing { --tone: #ffbb92; --tint: #38272a; --edge: #674741 }
-  .slot { background: linear-gradient(var(--raised) 20%, var(--tint)); box-shadow: 0 2px 4px #0002 }
+  .owned { --tone: #89ebcc; --edge: #295a52 }
+  .evolve { --tone: #d9baff; --edge: #554172 }
+  .missing { --tone: #ffbb92; --edge: #674741 }
+  .slot { background: var(--panel); box-shadow: 0 2px 4px #0002 }
   .slot:hover { box-shadow: 0 4px 12px #0005 }
   dialog, .cards div, table, article { background: var(--panel); color: var(--text); border-color: var(--line) }
-  dialog::backdrop { background: #030812cc }
+  dialog::backdrop { background: #000000cc }
   #bio aside, .pics, th, .rank { background: var(--raised); color: var(--text) }
   .route, th, td { border-color: var(--line) }
   .route.top, .bank { background: #10312f; border-color: #409881 }
   .top .rank { background: var(--mint); color: var(--base) }
   .odds { color: #94daff }
-  .route p, .routes details, .routes aside { color: #cfdaea }
+  .route p, .routes details, .routes aside { color: #dadada }
   .route em { background: #473524; color: #ffda9e }
 }
 @media screen and (max-width:600px) { .tools select { width: 45% } }
