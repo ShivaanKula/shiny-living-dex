@@ -27,8 +27,9 @@
   .key button[aria-pressed=true], #family .slot[aria-current=true] { box-shadow: 0 0 0 2px var(--mint); outline: none }
   .owned { --tone: #89ebcc; --edge: #295a52 }
   .evolve { --tone: #d9baff; --edge: #554172 }
-  .missing { --tone: #ffbb92; --edge: #674741 }
+  .missing { --tone: #ffce75; --edge: #d78434 }
   .slot { background: var(--panel); box-shadow: 0 2px 4px #0002 }
+  .slot.missing { background: #24190f }
   .slot:hover { box-shadow: 0 4px 12px #0005 }
   dialog, .cards div, table, article { background: var(--panel); color: var(--text); border-color: var(--line) }
   dialog::backdrop { background: #000000cc }
