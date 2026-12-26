@@ -11,11 +11,11 @@
 
 dialog{width:min(95vw,650px);padding:20px 24px}dialog:has(.routes) .portrait{float:left;width:104px;margin:-9px 12px 0 -10px}dialog:has(.routes) h2{font-size:23px}.routes{clear:both;padding-top:8px}.routes h3{margin-top:8px;font-size:17px}.route{display:grid;grid-template-columns:27px 1fr;gap:8px;padding:12px 10px;border:1px solid #dbe4e7;border-radius:12px;margin:8px 0}.rank{border-radius:50%;color:#425769;background:#e5edef;width:26px;height:26px;display:grid;place-items:center;font:bold 13px system-ui}.route.top{background:#effbf6;border-color:#89cbb4}.top .rank{background:#076851;color:white}.route .line{flex-wrap:wrap;gap:3px}.odds{font-size:13px;color:#185972;font-weight:650}.route p,.routes details,.routes aside{font-size:13px;line-height:1.5;color:#415569;margin:4px 0}.route .how{font-size:14px;margin-top:2px}.routes summary{color:#096650;font-weight:650;padding:6px 0}.routes .extra{margin-bottom:12px}.routes a{display:inline-block;margin-right:8px}.route em{font-size:11px;color:#724526;font-style:normal;background:#fff1d6;padding:2px 5px;border-radius:5px}#bygame{padding:8px;font-size:13px;max-width:100%}.key{gap:7px}#close{position:sticky;top:0;z-index:2}
 @media(max-width:600px){dialog{padding:14px}.route{padding:10px 7px;grid-template-columns:23px 1fr}.rank{width:22px;height:22px}dialog:has(.routes) .portrait{width:80px;margin:0 4px 0 -6px}.route .line{display:grid}dialog:has(.routes) h2{font-size:19px}}
-</style><style>.sitenav{display:flex;background:#000000;justify-content:center;align-items:center;padding:9px 4px;gap:clamp(6px,3vw,32px)}.sitenav a{font:600 clamp(12px,2vw,15px) system-ui;color:white;text-decoration:none;padding:7px 8px;border-radius:7px}.sitenav a[aria-current],.sitenav a:hover{color:#000000;background:#89ebcc}</style><link rel="stylesheet" href="./dark.css?v=boxes"><div class="sitenav" role="navigation" aria-label="Tracker pages"><a href="./index.html" aria-current="page">PC Boxes</a><a href="./shiny-living-dex-plan.html">Hunt Log</a><a href="./portal-picks.html">Portals</a></div>
+</style><style>.sitenav{display:flex;background:#000000;justify-content:center;align-items:center;padding:9px 4px;gap:clamp(6px,3vw,32px)}.sitenav a{font:600 clamp(12px,2vw,15px) system-ui;color:white;text-decoration:none;padding:7px 8px;border-radius:7px}.sitenav a[aria-current],.sitenav a:hover{color:#000000;background:#89ebcc}</style><link rel="stylesheet" href="./dark.css?v=pc2"><div class="sitenav" role="navigation" aria-label="Tracker pages"><a href="./index.html" aria-current="page">PC Boxes</a><a href="./shiny-living-dex-plan.html">Hunt Log</a><a href="./portal-picks.html">Portals</a></div>
 <header><div><div><div class="eyebrow">NATIONAL POKÉDEX</div><h1>Shiny Dex</h1><p id="total"></p></div><div class="hero" id="hero"></div><div class="progress" id="progress"></div></div></header>
 <div class="tools"><div><div id="filters"></div><input type="search" id="search" placeholder="Find a Pokémon…" aria-label="Search by name, family or National number"><select id="gen" aria-label="Generation"><option value="0">All generations</option></select><div class="layouts"><label for="layout">View</label><select id="layout">
 <option value="regions">Regions</option><option value="dex">30 slots · Dex order</option><option value="compact">30 slots · Compact</option><option value="alpha">30 slots · A–Z</option></select><select id="jump" aria-label="Jump to box" hidden></select></div></div></div>
-<main><div class="key"><select id="bygame" aria-label="Compare available game routes"><option value="">All games</option></select><label><input type="checkbox" id="first" disabled> Top choice only</label><label><input type="checkbox" id="native"> Hide conditional routes</label></div><div id="key" class="key" role="group" aria-label="Hunt availability"></div><div class="line" id="info"><span id="result" aria-live="polite"></span><button id="reset">Reset</button></div><div id="boxes"></div>
+<main><details id="advanced" open><summary id="advancedTitle">Hunt filters</summary><div class="key"><select id="bygame" aria-label="Compare available game routes"><option value="">All games</option></select><label><input type="checkbox" id="first" disabled> Top choice only</label><label><input type="checkbox" id="native"> Hide conditional routes</label></div><div id="key" class="key" role="group" aria-label="Hunt availability"></div></details><div class="line" id="info"><span id="result" aria-live="polite"></span><button id="reset">Reset</button></div><div id="boxes"></div>
 <footer>One slot per species. Icons show the default shiny form even if you own a regional variant. “Evolve” reserves a spare for that slot. “Missing” includes species without a repeatable shiny hunt. Release flags apply to species, not individual forms. An owned Pokémon can still carry a lock. <a href="https://www.serebii.net/shiny.shtml">Release reference</a>. This is a snapshot of your screenshots and reported catches.
 <details><summary>Sprite credits and license</summary>Shiny icons from <a href="https://github.com/darknesspwnsu/pokesprite-v2">PokéSprite v2</a>, based on <a href="https://github.com/msikma/pokesprite">PokéSprite</a> and their contributors. Includes community-made shiny palettes. Pokémon and character artwork belong to their respective rights holders.<pre>#### The MIT License (MIT)
 
@@ -100,10 +100,11 @@ function pcBoxes(shown){
    const r=batch[j];
    if(!r||!matches.has(r.number))return '<div class="vacant" aria-hidden="true">'+(r?num(r):'')+'</div>';
    const description=safe(num(r)+' '+r.pokemon+' · '+labels[r.s]+(r.flag?' · '+flags[r.flag]:'')+' · Slot '+(j+1));
-   return card(r).replace('<button ','<button aria-label="'+description+'" title="'+description+'" ');
+   const symbol={owned:'✓',missing:'○',evolve:'↑'}[r.s];
+   return '<button class="cell '+r.s+'" data-id="'+r.number+'" aria-label="'+description+'" title="'+description+'">'+pic(r)+(r.flag?marker(r.flag):'<span aria-hidden="true">'+symbol+'</span>')+'</button>';
   }).join('');
   const left=count(visible,'missing');
-  groups.push('<section class="pcbox" id="pc-'+id+'" tabindex="-1"><div class="line"><h2>'+title+' <small>'+safe(range)+'</small></h2><span>'+(visible.length-left)+' covered · '+left+' missing</span></div><div class="grid">'+cells+'</div></section>');
+  groups.push('<section class="pcbox" id="pc-'+id+'" tabindex="-1"><h2>'+title+'</h2><div class="tray">'+cells+'</div><div class="pcstats"><b>'+safe(range)+'</b><span>'+(visible.length-left)+' covered · '+left+' missing</span></div></section>');
  }
  jump.innerHTML=options.join('');
  jump.disabled=!groups.length;
@@ -120,7 +121,10 @@ function render(){
  $('result').textContent=shown.length+' shown • Choose a Pokémon to view its summary.';
  const boxed=layout.value && layout.value!=='regions';
  jump.hidden=!boxed;
- if(boxed)$('result').textContent=shown.length+' shown · '+(layout.value==='dex'?'Filters keep each Pokémon in its Dex slot.':'Each box holds up to 30 matching Pokémon.');
+ const advanced=$('advanced');
+ if(advanced.boxMode!==!!boxed){advanced.open=!boxed;advanced.boxMode=!!boxed}
+ $('advancedTitle').textContent='Hunt filters'+($('bygame').value||$('native').checked||['locked','limited','huntable'].includes(mode)?' · Active':'');
+ if(boxed)$('result').textContent=shown.length+' shown · '+(layout.value==='dex'?'Fixed Dex slots':'30 per box');
  $('boxes').innerHTML=(boxed?pcBoxes(shown):regions.map((n,i)=>{
  const sub=shown.filter(r=>r.gen===i);if(!sub.length)return '';
  const group=data.filter(r=>r.gen===i),left=count(group,'missing');
