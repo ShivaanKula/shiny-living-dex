@@ -1,7 +1,5 @@
 # Shiny living dex
 
-[Browse the tracker](https://shivaankula.github.io/shiny-living-dex/)
-
 A personal collection snapshot with shiny box sprites, game comparisons and ranked Hyperspace portal hunts. Counts include one slot per species and reserve extra catches for missing evolutions.
 
 [Jersey 10](https://github.com/google/fonts/tree/main/ofl/jersey10) by The Soft Type Project Authors, licensed under the [SIL Open Font License](Jersey10-OFL.txt).
