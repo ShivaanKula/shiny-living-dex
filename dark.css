@@ -142,3 +142,39 @@
     main>h1 { margin-top: 16px }
   }
 }
+
+.layouts { display:flex; align-items:center; gap:8px; min-width:0 }
+.layouts label { font: 21px var(--pixel); color:var(--mint) }
+.tools .layouts select { width:auto; min-width:0; max-width:205px; padding:7px 6px }
+.pcbox { max-width:880px; margin:0 auto 32px }
+.pcbox .grid { grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px }
+.pcbox .vacant { border:1px dashed #353535; border-radius:7px; color:#909090; font:11px monospace; padding:6px; text-align:center }
+.pcbox h2 small { margin:0 0 0 5px }
+.pcbox h2::before { margin-right:6px }
+.pcbox .slot,.pcbox .vacant { min-height:100px }
+.pcbox:focus { outline:none }
+@media (max-width:960px) {
+  .tools .layouts { width:100%; order:4 }
+  .tools .layouts select { flex:1 1 0; max-width:210px; font-size:16px; padding:5px 2px }
+  .tools .layouts #layout { flex-grow:1.35 }
+}
+@media (max-width:800px) {
+  .pcbox .grid { gap:clamp(2px,1vw,6px) }
+  .pcbox .slot,.pcbox .vacant { min-height:0; aspect-ratio: .79; padding:0; justify-content:center; position:relative }
+  .pcbox .slot img { width:100%; margin:0; transform:translateY(-9%) }
+  .pcbox .slot strong { display:none }
+  .pcbox .slot .num,.pcbox .slot .num:has(.flag),.pcbox .vacant { font:clamp(9px,2.5vw,12px) monospace; letter-spacing:0 }
+  .pcbox .slot .num,.pcbox .slot .num:has(.flag) { position:absolute; top:3px; left:0; right:0; margin:0; justify-content:center; min-height:0 }
+  .pcbox .num b {display:none}
+  .pcbox .slot .badge {position:absolute; bottom:1px; font-size:0}
+  .pcbox .slot .badge::before {font:bold 11px/1 system-ui;content:"✓"}
+  .pcbox .evolve .badge::before {content:"↑"}
+  .pcbox .missing .badge::before {content:"○"}
+  .pcbox .slot .num .flag {position:absolute; top:-4px; right:-2px; font-size:0; gap:0; padding:2px}
+  .pcbox .slot .num:has(.flag) {justify-content:flex-start; padding-left:2px}
+  .pcbox .vacant {padding-top:3px}
+  .pcbox .line {gap:4px}
+  .pcbox .line small {font-size:15px}
+  .pcbox .line span {font-size:11px}
+}
+@media print { .pcbox {break-inside:avoid} }
