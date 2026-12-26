@@ -11,10 +11,9 @@
 
 dialog{width:min(95vw,650px);padding:20px 24px}dialog:has(.routes) .portrait{float:left;width:104px;margin:-9px 12px 0 -10px}dialog:has(.routes) h2{font-size:23px}.routes{clear:both;padding-top:8px}.routes h3{margin-top:8px;font-size:17px}.route{display:grid;grid-template-columns:27px 1fr;gap:8px;padding:12px 10px;border:1px solid #dbe4e7;border-radius:12px;margin:8px 0}.rank{border-radius:50%;color:#425769;background:#e5edef;width:26px;height:26px;display:grid;place-items:center;font:bold 13px system-ui}.route.top{background:#effbf6;border-color:#89cbb4}.top .rank{background:#076851;color:white}.route .line{flex-wrap:wrap;gap:3px}.odds{font-size:13px;color:#185972;font-weight:650}.route p,.routes details,.routes aside{font-size:13px;line-height:1.5;color:#415569;margin:4px 0}.route .how{font-size:14px;margin-top:2px}.routes summary{color:#096650;font-weight:650;padding:6px 0}.routes .extra{margin-bottom:12px}.routes a{display:inline-block;margin-right:8px}.route em{font-size:11px;color:#724526;font-style:normal;background:#fff1d6;padding:2px 5px;border-radius:5px}#bygame{padding:8px;font-size:13px;max-width:100%}.key{gap:7px}#close{position:sticky;top:0;z-index:2}
 @media(max-width:600px){dialog{padding:14px}.route{padding:10px 7px;grid-template-columns:23px 1fr}.rank{width:22px;height:22px}dialog:has(.routes) .portrait{width:80px;margin:0 4px 0 -6px}.route .line{display:grid}dialog:has(.routes) h2{font-size:19px}}
-</style><style>.sitenav{display:flex;background:#000000;justify-content:center;align-items:center;padding:9px 4px;gap:clamp(6px,3vw,32px)}.sitenav a{font:600 clamp(12px,2vw,15px) system-ui;color:white;text-decoration:none;padding:7px 8px;border-radius:7px}.sitenav a[aria-current],.sitenav a:hover{color:#000000;background:#89ebcc}</style><link rel="stylesheet" href="./dark.css?v=pc2"><div class="sitenav" role="navigation" aria-label="Tracker pages"><a href="./index.html" aria-current="page">PC Boxes</a><a href="./shiny-living-dex-plan.html">Hunt Log</a><a href="./portal-picks.html">Portals</a></div>
+</style><style>.sitenav{display:flex;background:#000000;justify-content:center;align-items:center;padding:9px 4px;gap:clamp(6px,3vw,32px)}.sitenav a{font:600 clamp(12px,2vw,15px) system-ui;color:white;text-decoration:none;padding:7px 8px;border-radius:7px}.sitenav a[aria-current],.sitenav a:hover{color:#000000;background:#89ebcc}</style><link rel="stylesheet" href="./dark.css?v=toggle"><div class="sitenav" role="navigation" aria-label="Tracker pages"><a href="./index.html" aria-current="page">PC Boxes</a><a href="./shiny-living-dex-plan.html">Hunt Log</a><a href="./portal-picks.html">Portals</a></div>
 <header><div><div><div class="eyebrow">NATIONAL POKÉDEX</div><h1>Shiny Dex</h1><p id="total"></p></div><div class="hero" id="hero"></div><div class="progress" id="progress"></div></div></header>
-<div class="tools"><div><div id="filters"></div><input type="search" id="search" placeholder="Find a Pokémon…" aria-label="Search by name, family or National number"><select id="gen" aria-label="Generation"><option value="0">All generations</option></select><div class="layouts"><label for="layout">View</label><select id="layout">
-<option value="regions">Regions</option><option value="dex">30 slots · Dex order</option><option value="compact">30 slots · Compact</option><option value="alpha">30 slots · A–Z</option></select><select id="jump" aria-label="Jump to box" hidden></select></div></div></div>
+<div class="tools"><div><div id="filters"></div><input type="search" id="search" placeholder="Find a Pokémon…" aria-label="Search by name, family or National number"><select id="gen" aria-label="Generation"><option value="0">All generations</option></select><div class="layouts"><button type="button" id="layout" role="switch" aria-checked="false" aria-label="Box view in National Dex order" aria-controls="boxes"><span>Regional</span><span>Box</span></button><select id="jump" aria-label="Jump to box" hidden></select></div></div></div>
 <main><details id="advanced" open><summary id="advancedTitle">Hunt filters</summary><div class="key"><select id="bygame" aria-label="Compare available game routes"><option value="">All games</option></select><label><input type="checkbox" id="first" disabled> Top choice only</label><label><input type="checkbox" id="native"> Hide conditional routes</label></div><div id="key" class="key" role="group" aria-label="Hunt availability"></div></details><div class="line" id="info"><span id="result" aria-live="polite"></span><button id="reset">Reset</button></div><div id="boxes"></div>
 <footer>One slot per species. Icons show the default shiny form even if you own a regional variant. “Evolve” reserves a spare for that slot. “Missing” includes species without a repeatable shiny hunt. Locked means no verified US shiny release outside Pokémon GO. Past US events count even if a transfer to HOME is impossible. Release flags apply to species, not individual forms. Owned Pokémon never display a lock. <a href="https://www.serebii.net/shiny.shtml">Release reference</a>. This is a snapshot of your screenshots and reported catches.
 <details><summary>Sprite credits and license</summary>Shiny icons from <a href="https://github.com/darknesspwnsu/pokesprite-v2">PokéSprite v2</a>, based on <a href="https://github.com/msikma/pokesprite">PokéSprite</a> and their contributors. Includes community-made shiny palettes. Pokémon and character artwork belong to their respective rights holders.<pre>#### The MIT License (MIT)
@@ -65,13 +64,14 @@ function playable(r){
  return (r.routes||[]).some((t,i)=>(!$('bygame').value||t[0]===$('bygame').value)&&(!$('first').checked||i===0)&&(!$('native').checked||!t[4]))
 }
 const layout=$('layout'), jump=$('jump');
-const views=['regions','dex','compact','alpha'];
+let boxed=false;
 try {
  const saved=localStorage.getItem('shinyDexLayout');
- if(views.includes(saved))layout.value=saved;
+ boxed=['dex','compact','alpha'].includes(saved);
 } catch {}
-layout.onchange=()=>{
- try {localStorage.setItem('shinyDexLayout',layout.value)} catch {}
+layout.onclick=()=>{
+ boxed=!boxed;
+ try {localStorage.setItem('shinyDexLayout',boxed?'dex':'regions')} catch {}
  render();
 };
 jump.onchange=()=>{
@@ -84,17 +84,15 @@ jump.onchange=()=>{
  jump.value='';
 };
 function pcBoxes(shown){
- const fixed=layout.value==='dex';
- const ordered=layout.value==='alpha'?shown.slice().sort((a,b)=>a.pokemon.localeCompare(b.pokemon,'en')):shown;
  const matches=new Set(shown.map(r=>r.number));
- const source=fixed?data:ordered;
+
  const groups=[],options=['<option value="">Jump to box…</option>'];
- for(let start=0;start<source.length;start+=30){
-  const batch=source.slice(start,start+30);
+ for(let start=0;start<data.length;start+=30){
+  const batch=data.slice(start,start+30);
   const visible=batch.filter(r=>matches.has(r.number));
   if(!visible.length)continue;
   const id=start/30+1,title='Box '+String(id).padStart(2,'0');
-  const range=layout.value==='alpha'?batch[0].pokemon+' – '+batch.at(-1).pokemon:num(batch[0])+'–'+num(batch.at(-1));
+  const range=num(batch[0])+'–'+num(batch.at(-1));
   options.push('<option value="'+id+'">'+title+' · '+safe(range)+'</option>');
   const cells=Array.from({length:30},(_,j)=>{
    const r=batch[j];
@@ -119,12 +117,12 @@ function render(){
  $('key').innerHTML=Object.keys(choices).map(s=>'<button data-mode="'+s+'" aria-pressed="'+(mode===s)+'">'+marker(s==='huntable'?'':s)+' '+choices[s]+' <b>'+a.filter(r=>matches(r,s)).length+'</b></button>').join('')+'<span class="note">Hunts include conditional routes. Tap again to clear.</span>';
  const shown=a.filter(r=>matches(r,mode));
  $('result').textContent=shown.length+' shown • Choose a Pokémon to view its summary.';
- const boxed=layout.value && layout.value!=='regions';
+ layout.setAttribute('aria-checked',String(boxed));
  jump.hidden=!boxed;
  const advanced=$('advanced');
  if(advanced.boxMode!==!!boxed){advanced.open=!boxed;advanced.boxMode=!!boxed}
  $('advancedTitle').textContent='Hunt filters'+($('bygame').value||$('native').checked||['locked','limited','huntable'].includes(mode)?' · Active':'');
- if(boxed)$('result').textContent=shown.length+' shown · '+(layout.value==='dex'?'Fixed Dex slots':'30 per box');
+ if(boxed)$('result').textContent=shown.length+' shown · Fixed Dex slots';
  $('boxes').innerHTML=(boxed?pcBoxes(shown):regions.map((n,i)=>{
  const sub=shown.filter(r=>r.gen===i);if(!sub.length)return '';
  const group=data.filter(r=>r.gen===i),left=count(group,'missing');
