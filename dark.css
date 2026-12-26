@@ -48,3 +48,97 @@
   .route em { background: #473524; color: #ffda9e }
 }
 @media screen and (max-width:600px) { .tools select { width: 45% } }
+
+@font-face {
+  font-family: Jersey;
+  src: url("./Jersey10-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@media screen {
+  :root { --pixel: Jersey, monospace; --gold: #ffda63 }
+  .sitenav { gap: clamp(6px, 4vw, 44px); padding: 9px 0; border-bottom: 2px solid #343434 }
+  .sitenav a { font: 24px/1 var(--pixel); padding: 5px 8px; border-radius: 3px }
+  .sitenav a[aria-current]::before { content: ""; display: inline-block; border: 6px solid transparent; border-left: 8px solid; border-right: 0; margin-right: 6px }
+  h1, h2, dialog:has(.routes) h2, article h3, .cards b, .routes h3, .progress .line, #filters button, #reset {
+    font-family: var(--pixel); font-weight: 400; letter-spacing: .01em; line-height: 1
+  }
+  h1 { font-size: clamp(42px,6vw,68px); color: var(--gold); text-shadow: 0 3px #895321; margin: 3px 0 7px }
+  h2, dialog:has(.routes) h2 { font-size: 32px }
+  article h3, .routes h3 { font-size: 25px }
+  .cards b { font-size: 42px }
+  .eyebrow, header small { color: var(--mint); font: 18px/1 var(--pixel); letter-spacing: .07em }
+  .eyebrow::before, section h2::before, article h3::before {
+    content: ""; display: inline-block; width: .85em; height: .85em; margin-right: .36em; vertical-align: -.04em;
+    background: radial-gradient(circle,white 0 15%,#121212 16% 30%,transparent 31%),linear-gradient(#ff5656 43%,#121212 43% 57%,#fff 57%);
+    border-radius: 50%; box-shadow: 0 0 0 1px #888
+  }
+  header:has(.hero) { border-bottom: 2px solid #444 }
+  header>div { padding: 19px 0 }
+  .progress .line { font-size: 26px }
+  .progress strong,.progress b { font-weight: 400 }
+  .progress .line b { color: var(--gold) }
+  .meter { height: 15px; padding: 2px; background: #282828; border: 2px solid #bababa; margin: 5px 0 }
+  .meter i { border-radius: 6px 0 0 6px; background: #56e8af }
+  .meter i,.meter b { box-shadow: inset 0 -3px #0003 }
+  .hero { position: relative }
+  .hero::after,.hero::before { content: "✦"; color: var(--gold); position:absolute; top: 8%; left: 20%; font-size: 19px }
+  .hero::after { left: 79%; top: 64%; font-size: 14px }
+  #filters button, #reset { font-size: 21px; border-radius: 5px; padding: 7px 11px }
+  #filters button span { font: 600 12px system-ui; vertical-align: 2px }
+  #info, .bank, #bio aside {
+    border: 2px solid #121212; border-radius: 7px; padding: 10px 12px;
+    box-shadow: 0 0 0 2px #ddd, inset 0 0 0 2px #636363;
+    background: #161616; color: #fff
+  }
+  #info { font: 22px/1.05 var(--pixel); margin: 20px 2px; gap: 9px }
+  #result::after { content: ""; display: inline-block; margin-left: 6px; border: 6px solid transparent; border-top: 7px solid #ff6565; border-bottom: 0 }
+  section .line { border-bottom: 2px dashed #434343; padding-bottom: 6px }
+  section h2::before { width: 19px; height: 19px }
+  section h2 small { color: var(--mint); font: 19px var(--pixel); vertical-align: 3px; margin-right: 5px }
+  .slot { border-radius: 7px; box-shadow: inset 0 -3px #0006 }
+  .slot:hover, .slot:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px }
+  .slot strong { font: 21px/1 var(--pixel); letter-spacing: 0 }
+  #family strong { font: 18px/1 var(--pixel) }
+  dialog { border: 2px solid #777; border-radius: 10px }
+  dialog h2 { color: var(--gold) }
+  .pics, article, .cards div { border-radius: 7px }
+  @media(max-width:960px) {
+    header>div { display:grid; grid-template-columns: 1.12fr 1fr; gap: 10px 0; align-items:center; padding: 14px 0 }
+    .hero { display:flex; justify-content:center; min-width:0 }
+    .hero img { width: 38%; max-width: 102px; margin: 0 -5% }
+    .hero img:nth-child(2) { width: 48%; max-width:124px }
+    .progress { grid-column: 1/-1; width: 100%; margin: 0 }
+    .hero::before { top: -5% }
+    .hero::after { top: 70% }
+  }
+  @media(max-width:600px) {
+    .sitenav a { font-size: 21px; padding: 5px 6px }
+    .eyebrow { font-size: 16px }
+    #total,.progress span { font-size: 12px }
+    .progress .line { font-size: 23px }
+    #filters button { padding: 5px 2px; font-size: 19px }
+    #filters button span { font-size: 11px }
+    .key { margin-top: 10px }
+    .key span.note { font-size: 12px }
+    #info { font-size: 19px; margin: 15px 2px; padding: 9px 10px }
+    #reset { font-size: 18px; padding: 6px }
+    section h2 { font-size: 26px }
+    section h2 small { font-size: 16px; vertical-align: 2px }
+    section .line span { font-size: 11px }
+    .slot strong { font-size: clamp(14px,4.5vw,20px) }
+    #family strong { font-size: clamp(13px,3.6vw,17px) }
+    .slot img { width: min(90%, 104px) }
+  }
+}
+@media screen {
+  .slot strong.longname { font-size: 17px; white-space: normal; overflow-wrap: anywhere }
+  #family strong.longname { font-size: 15px }
+  .hero::after { left: 91%; top: 38% }
+  @media (max-width:600px) {
+    .slot strong.longname { font-size: clamp(13px,4vw,17px) }
+    #family strong.longname { font-size: 13px }
+    header:has(>small) { padding: 18px 0 8px }
+    header:has(>small) h1 { font-size: clamp(30px,9vw,42px) }
+    main>h1 { margin-top: 16px }
+  }
+}

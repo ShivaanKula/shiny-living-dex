@@ -11,9 +11,9 @@
 
 dialog{width:min(95vw,650px);padding:20px 24px}dialog:has(.routes) .portrait{float:left;width:104px;margin:-9px 12px 0 -10px}dialog:has(.routes) h2{font-size:23px}.routes{clear:both;padding-top:8px}.routes h3{margin-top:8px;font-size:17px}.route{display:grid;grid-template-columns:27px 1fr;gap:8px;padding:12px 10px;border:1px solid #dbe4e7;border-radius:12px;margin:8px 0}.rank{border-radius:50%;color:#425769;background:#e5edef;width:26px;height:26px;display:grid;place-items:center;font:bold 13px system-ui}.route.top{background:#effbf6;border-color:#89cbb4}.top .rank{background:#076851;color:white}.route .line{flex-wrap:wrap;gap:3px}.odds{font-size:13px;color:#185972;font-weight:650}.route p,.routes details,.routes aside{font-size:13px;line-height:1.5;color:#415569;margin:4px 0}.route .how{font-size:14px;margin-top:2px}.routes summary{color:#096650;font-weight:650;padding:6px 0}.routes .extra{margin-bottom:12px}.routes a{display:inline-block;margin-right:8px}.route em{font-size:11px;color:#724526;font-style:normal;background:#fff1d6;padding:2px 5px;border-radius:5px}#bygame{padding:8px;font-size:13px;max-width:100%}.key{gap:7px}#close{position:sticky;top:0;z-index:2}
 @media(max-width:600px){dialog{padding:14px}.route{padding:10px 7px;grid-template-columns:23px 1fr}.rank{width:22px;height:22px}dialog:has(.routes) .portrait{width:80px;margin:0 4px 0 -6px}.route .line{display:grid}dialog:has(.routes) h2{font-size:19px}}
-</style><style>.sitenav{display:flex;background:#000000;justify-content:center;align-items:center;padding:9px 4px;gap:clamp(6px,3vw,32px)}.sitenav a{font:600 clamp(12px,2vw,15px) system-ui;color:white;text-decoration:none;padding:7px 8px;border-radius:7px}.sitenav a[aria-current],.sitenav a:hover{color:#000000;background:#89ebcc}</style><link rel="stylesheet" href="./dark.css?v=rose"><div class="sitenav" role="navigation" aria-label="Tracker pages"><a href="./index.html" aria-current="page">Shiny boxes</a><a href="./shiny-living-dex-plan.html">Hunt plan</a><a href="./portal-picks.html">Portal guide</a></div>
-<header><div><div><div class="eyebrow">✦ NATIONAL POKÉDEX &nbsp; / &nbsp; 001–1025</div><h1>Shiny boxes</h1><p id="total"></p></div><div class="hero" id="hero"></div><div class="progress" id="progress"></div></div></header>
-<div class="tools"><div><div id="filters"></div><input type="search" id="search" placeholder="Name, family or #…" aria-label="Search by name, family or National number"><select id="gen" aria-label="Generation"><option value="0">All generations</option></select></div></div>
+</style><style>.sitenav{display:flex;background:#000000;justify-content:center;align-items:center;padding:9px 4px;gap:clamp(6px,3vw,32px)}.sitenav a{font:600 clamp(12px,2vw,15px) system-ui;color:white;text-decoration:none;padding:7px 8px;border-radius:7px}.sitenav a[aria-current],.sitenav a:hover{color:#000000;background:#89ebcc}</style><link rel="stylesheet" href="./dark.css?v=pc"><div class="sitenav" role="navigation" aria-label="Tracker pages"><a href="./index.html" aria-current="page">PC Boxes</a><a href="./shiny-living-dex-plan.html">Hunt Log</a><a href="./portal-picks.html">Portals</a></div>
+<header><div><div><div class="eyebrow">NATIONAL POKÉDEX</div><h1>Shiny Dex</h1><p id="total"></p></div><div class="hero" id="hero"></div><div class="progress" id="progress"></div></div></header>
+<div class="tools"><div><div id="filters"></div><input type="search" id="search" placeholder="Find a Pokémon…" aria-label="Search by name, family or National number"><select id="gen" aria-label="Generation"><option value="0">All generations</option></select></div></div>
 <main><div class="key"><select id="bygame" aria-label="Compare available game routes"><option value="">All games</option></select><label><input type="checkbox" id="first" disabled> Top choice only</label><label><input type="checkbox" id="native"> Hide conditional routes</label></div><div id="key" class="key" role="group" aria-label="Hunt availability"></div><div class="line" id="info"><span id="result" aria-live="polite"></span><button id="reset">Reset</button></div><div id="boxes"></div>
 <footer>One slot per species. Icons show the default shiny form even if you own a regional variant. “Evolve” reserves a spare for that slot. “Missing” includes species without a repeatable shiny hunt. Release flags apply to species, not individual forms. An owned Pokémon can still carry a lock. <a href="https://www.serebii.net/shiny.shtml">Release reference</a>. This is a snapshot of your screenshots and reported catches.
 <details><summary>Sprite credits and license</summary>Shiny icons from <a href="https://github.com/darknesspwnsu/pokesprite-v2">PokéSprite v2</a>, based on <a href="https://github.com/msikma/pokesprite">PokéSprite</a> and their contributors. Includes community-made shiny palettes. Pokémon and character artwork belong to their respective rights holders.<pre>#### The MIT License (MIT)
@@ -51,11 +51,11 @@ function marker(flag){
 function matches(r,s){return s==='all'||r.s===s||r.flag===s||(s==='huntable'&&r.s==='missing'&&!r.flag)}
 
 const got=count(data,'owned'),evo=count(data,'evolve'),covered=got+evo;
-$('total').textContent=data.reduce((a,r)=>a+r.qty,0)+' shinies • '+got+' distinct species';
+$('total').textContent=data.reduce((a,r)=>a+r.qty,0)+' shinies · '+got+' species';
 $('hero').innerHTML=[133,6,393].map(i=>pic(data[i-1])).join('');
 $('progress').innerHTML='<div class="line"><strong>'+covered+' / 1,025 covered</strong><b>'+(100*covered/data.length).toFixed(2)+'%</b></div><div class="meter"><i style="width:'+100*got/data.length+'%"></i><b style="width:'+100*evo/data.length+'%"></b></div><span>'+got+' owned + '+evo+' from spare evolutions</span>';
 regions.forEach((n,i)=>{if(i)$('gen').add(new Option('Gen '+i+' · '+n,i))});
-function card(r,current=0){return '<button class="slot '+r.s+'" data-id="'+r.number+'" aria-current="'+(r.number===current)+'"><span class="num">'+num(r)+(r.flag?marker(r.flag):'<b>'+(r.qty>1?'×'+r.qty:'')+'</b>')+'</span>'+pic(r)+'<strong>'+r.pokemon+'</strong><span class="badge">'+labels[r.s]+'</span></button>'}
+function card(r,current=0){return '<button class="slot '+r.s+'" data-id="'+r.number+'" aria-current="'+(r.number===current)+'"><span class="num">'+num(r)+(r.flag?marker(r.flag):'<b>'+(r.qty>1?'×'+r.qty:'')+'</b>')+'</span>'+pic(r)+'<strong class="'+(r.pokemon.length>10?'longname':'')+'">'+r.pokemon+'</strong><span class="badge">'+labels[r.s]+'</span></button>'}
 const games=['Violet','Z-A','Arceus','Shield','Shining Pearl','Y','Omega Ruby','Moon','Ultra Moon','Silver'];
 const gameName=g=>({'Z-A':'Legends Z-A',Arceus:'Legends Arceus',Silver:'Silver (3DS)'}[g]||g);
 for(const game of games)$('bygame').add(new Option(gameName(game),game));
@@ -67,15 +67,15 @@ function render(){
  const query=$('search').value.trim().toLowerCase(),g=+$('gen').value;
  const a=data.filter(r=>playable(r)&&(!g||r.gen===g)&&(!query||(/^#?\d+$/.test(query)?r.number===Number(query.replace('#','')):(r.pokemon+' '+r.family).toLowerCase().includes(query))));
  $('filters').innerHTML=Object.keys(labels).map(s=>'<button data-mode="'+s+'" aria-pressed="'+(mode===s)+'">'+labels[s]+'<span>'+(s==='all'?a.length:count(a,s))+'</span></button>').join('');
- const choices={huntable:'Missing with a hunt',locked:'No verified shiny release',limited:'Missing · No hunt in your games'};
- $('key').innerHTML=Object.keys(choices).map(s=>'<button data-mode="'+s+'" aria-pressed="'+(mode===s)+'">'+marker(s==='huntable'?'':s)+' '+choices[s]+' <b>'+a.filter(r=>matches(r,s)).length+'</b></button>').join('')+'<span class="note">Includes conditional hunts. Select a filter again to clear it.</span>';
+ const choices={huntable:'Huntable',locked:'No shiny release verified',limited:'No repeatable hunt'};
+ $('key').innerHTML=Object.keys(choices).map(s=>'<button data-mode="'+s+'" aria-pressed="'+(mode===s)+'">'+marker(s==='huntable'?'':s)+' '+choices[s]+' <b>'+a.filter(r=>matches(r,s)).length+'</b></button>').join('')+'<span class="note">Hunts include conditional routes. Tap again to clear.</span>';
  const shown=a.filter(r=>matches(r,mode));
- $('result').textContent=shown.length+' shown • Select a missing sprite to compare hunts.';
+ $('result').textContent=shown.length+' shown • Choose a Pokémon to view its summary.';
  $('boxes').innerHTML=regions.map((n,i)=>{
  const sub=shown.filter(r=>r.gen===i);if(!sub.length)return '';
  const group=data.filter(r=>r.gen===i),left=count(group,'missing');
- return '<section><div class="line"><h2><small>GEN '+i+' &nbsp;</small>'+n+'</h2><span>'+(group.length-left)+' / '+group.length+' covered · '+left+' missing</span></div><div class="grid">'+sub.map(r=>card(r)).join('')+'</div></section>'
- }).join('')||'<div id="empty">No matches. Try another name or reset your filters.</div>';
+ return '<section><div class="line"><h2><small>BOX 0'+i+' </small>'+n+'</h2><span>'+(group.length-left)+' / '+group.length+' covered · '+left+' missing</span></div><div class="grid">'+sub.map(r=>card(r)).join('')+'</div></section>'
+ }).join('')||'<div id="empty">No Pokémon found! Try another name or reset your filters.</div>';
 }
 const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 function routePanel(r){
