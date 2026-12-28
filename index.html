@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shiny boxes • National Pokédex</title><script type="module">(() => {
   if (location.protocol !== 'https:') return;
-  const current = '9a5b6e75f320';
+  const current = 'ba80daaf5926';
   let running = false;
   async function checkUpdate() {
     if (running || document.hidden || !navigator.onLine) return;
@@ -27,7 +27,7 @@
 </script><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" href="./icon-192.png"><meta name="apple-mobile-web-app-title" content="Shiny Dex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#172e43;background:#eff4f5;font:15px/1.45 system-ui,sans-serif}button,input,select{font:inherit;color:inherit;border:1px solid #c6d4de;background:white;padding:9px 13px;border-radius:10px}button,select,summary{cursor:pointer}button:hover{border-color:#167675}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e7a528}img{image-rendering:pixelated}main,header>div,.tools>div{width:min(1340px,94%);margin:auto}header{background:#142d43;color:white;border-bottom:5px solid #69dcc3}header>div{padding:26px 0;display:flex;gap:3%;align-items:center;justify-content:space-between}.eyebrow,small,.num{font:700 12px ui-monospace,monospace;letter-spacing:.06em}.eyebrow{color:#8de9d1}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,43px);letter-spacing:-.045em;line-height:1.25}.hero{display:flex;align-items:center}.hero img{width:110px;margin:0 -7px}.hero img:nth-child(2){width:136px}.progress{width:32%;min-width:230px}.line{display:flex;justify-content:space-between;align-items:center;gap:8px}.meter{height:10px;background:#425769;display:flex;border-radius:10px;overflow:hidden;margin:10px 0}.meter i{background:#68dec1}.meter b{background:#d1b3ff}.progress span,header p{color:#d5e4ea;font-size:14px}.tools{background:white;position:sticky;top:0;z-index:1;box-shadow:0 2px 8px #253f5212}.tools>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 0}.tools input{flex:1;min-width:170px;width:100%}#filters{display:flex;gap:5px;flex-wrap:wrap}.tools button{font-weight:650;font-size:14px}.tools button[aria-pressed=true]{background:#19364f;color:white;border-color:#19364f}.tools button span{opacity:.8;margin-left:6px;font-weight:450}.owned{--tone:#086552;--tint:#daf6ed;--edge:#a3dcd0}.evolve{--tone:#674297;--tint:#f0e7ff;--edge:#d3bdf2}.missing{--tone:#934421;--tint:#ffeadb;--edge:#e9cdbd}
-#info{margin:18px 0;color:#536978;font-size:14px}#reset{font-size:13px;padding:5px 10px}section{margin-bottom:34px}h2{font-size:21px;letter-spacing:-.03em}section .line{margin:0 0 12px;flex-wrap:wrap}section .line span{font-size:13px;color:#536978}small{color:#607480}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}.slot{position:relative;display:flex;flex-direction:column;align-items:center;padding:8px 2px 10px;min-width:0;border:1px solid var(--edge);background:linear-gradient(white 25%,var(--tint));border-radius:12px;box-shadow:0 2px 0 #1d43530a}.slot:hover{transform:translateY(-2px);box-shadow:0 4px 10px #142d4322}.num{align-self:stretch;display:flex;justify-content:space-between;margin:0 7px;color:#667889;font-size:11px}.num b{color:var(--tone)}.slot img{width:min(100%,136px);margin:-6px 0 -3px}.slot strong{font-size:13px;letter-spacing:-.025em;white-space:nowrap}.badge{display:inline-block;font-size:12px;color:var(--tone);font-weight:700;margin-top:4px}.slot .badge{font-size:11px}dialog{width:min(94vw,540px);padding:22px;border:none;border-radius:18px;color:inherit;max-height:90dvh}dialog::backdrop{background:#102332aa}#close{float:right;font-size:22px;padding:0 10px}.portrait{display:block;width:204px;margin:auto}dialog h2{font-size:26px}dialog p{margin:9px 0}dialog h3{font-size:14px;margin:18px 0 6px}#family{display:flex;gap:5px;flex-wrap:wrap}#family .slot{width:105px}#family img{width:68px;margin:0}#family strong{font-size:12px}#family .slot[aria-current=true]{outline:2px solid #314e66}footer{padding:24px 0 40px;color:#516574;font-size:13px}a{color:#08655d}pre{white-space:pre-wrap}#empty{padding:55px 10px;text-align:center}
+#info[hidden]{display:none}#info{margin:0 0 6px;color:#536978;font:13px/1.4 system-ui;gap:10px}#reset{font:500 13px system-ui;min-height:40px;padding:0 4px;color:inherit;background:transparent;border:0;text-decoration:underline;text-underline-offset:3px}section{margin-bottom:34px}h2{font-size:21px;letter-spacing:-.03em}section .line{margin:0 0 12px;flex-wrap:wrap}section .line span{font-size:13px;color:#536978}small{color:#607480}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}.slot{position:relative;display:flex;flex-direction:column;align-items:center;padding:8px 2px 10px;min-width:0;border:1px solid var(--edge);background:linear-gradient(white 25%,var(--tint));border-radius:12px;box-shadow:0 2px 0 #1d43530a}.slot:hover{transform:translateY(-2px);box-shadow:0 4px 10px #142d4322}.num{align-self:stretch;display:flex;justify-content:space-between;margin:0 7px;color:#667889;font-size:11px}.num b{color:var(--tone)}.slot img{width:min(100%,136px);margin:-6px 0 -3px}.slot strong{font-size:13px;letter-spacing:-.025em;white-space:nowrap}.badge{display:inline-block;font-size:12px;color:var(--tone);font-weight:700;margin-top:4px}.slot .badge{font-size:11px}dialog{width:min(94vw,540px);padding:22px;border:none;border-radius:18px;color:inherit;max-height:90dvh}dialog::backdrop{background:#102332aa}#close{float:right;font-size:22px;padding:0 10px}.portrait{display:block;width:204px;margin:auto}dialog h2{font-size:26px}dialog p{margin:9px 0}dialog h3{font-size:14px;margin:18px 0 6px}#family{display:flex;gap:5px;flex-wrap:wrap}#family .slot{width:105px}#family img{width:68px;margin:0}#family strong{font-size:12px}#family .slot[aria-current=true]{outline:2px solid #314e66}footer{padding:24px 0 40px;color:#516574;font-size:13px}a{color:#08655d}pre{white-space:pre-wrap}#empty{padding:55px 10px;text-align:center}
 @media(max-width:960px){.hero{display:none}.progress{width:43%}#filters{width:100%;order:3}.tools>div{padding:9px 0}}
 @media(max-width:600px){header>div{display:block;padding:17px 0}.progress{width:100%;margin-top:14px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.tools button{font-size:12px;padding:7px 5px}.tools button span{margin-left:3px}.tools input,.tools select{font-size:16px;padding:7px;min-width:0}.tools select{width:37%}#filters{display:grid;grid-template-columns:1fr 1fr}.slot strong{font-size:12px}.slot img{margin:0}.slot .num{margin:0 4px;font-size:10px}#info{font-size:12px}#family .slot{width:30%}#family strong{font-size:10px}}
 @media print{header,.tools,#info,footer{display:none}.grid{grid-template-columns:repeat(8,1fr)}.slot{break-inside:avoid}.slot img{width:68px}.slot strong{font-size:10px}section .line{break-after:avoid}body{background:white}}
@@ -117,7 +117,7 @@ dialog{width:min(95vw,650px);padding:20px 24px}dialog:has(.routes) .portrait{flo
   .sitenav { gap: clamp(6px, 4vw, 44px); padding: 9px 0; border-bottom: 2px solid #343434 }
   .sitenav a { font: 24px/1 var(--pixel); padding: 5px 8px; border-radius: 3px }
   .sitenav a[aria-current]::before { content: ""; display: inline-block; border: 6px solid transparent; border-left: 8px solid; border-right: 0; margin-right: 6px }
-  h1, h2, dialog:has(.routes) h2, article h3, .cards b, .routes h3, .progress .line, #filters button, #reset {
+  h1, h2, dialog:has(.routes) h2, article h3, .cards b, .routes h3, .progress .line, #filters button {
     font-family: var(--pixel); font-weight: 400; letter-spacing: .01em; line-height: 1
   }
   h1 { font-size: clamp(42px,6vw,68px); color: var(--gold); text-shadow: 0 3px #895321; margin: 3px 0 7px }
@@ -141,15 +141,14 @@ dialog{width:min(95vw,650px);padding:20px 24px}dialog:has(.routes) .portrait{flo
   .hero { position: relative }
   .hero::after,.hero::before { content: "✦"; color: var(--gold); position:absolute; top: 8%; left: 20%; font-size: 19px }
   .hero::after { left: 79%; top: 64%; font-size: 14px }
-  #filters button, #reset { font-size: 21px; border-radius: 5px; padding: 7px 11px }
+  #filters button { font-size: 21px; border-radius: 5px; padding: 7px 11px }
   #filters button span { font: 600 12px system-ui; vertical-align: 2px }
-  #info, .bank, #bio aside {
+  .bank, #bio aside {
     border: 2px solid #121212; border-radius: 7px; padding: 10px 12px;
     box-shadow: 0 0 0 2px #ddd, inset 0 0 0 2px #636363;
     background: #161616; color: #fff
   }
-  #info { font: 22px/1.05 var(--pixel); margin: 20px 2px; gap: 9px }
-  #result::after { content: ""; display: inline-block; margin-left: 6px; border: 6px solid transparent; border-top: 7px solid #ff6565; border-bottom: 0 }
+  #reset:hover, #reset:focus-visible { color:var(--mint) }
   section .line { border-bottom: 2px dashed #434343; padding-bottom: 6px }
   section h2::before { width: 19px; height: 19px }
   section h2 small { color: var(--mint); font: 19px var(--pixel); vertical-align: 3px; margin-right: 5px }
@@ -178,8 +177,6 @@ dialog{width:min(95vw,650px);padding:20px 24px}dialog:has(.routes) .portrait{flo
     #filters button span { font-size: 11px }
     .key { margin-top: 10px }
     .key span.note { font-size: 12px }
-    #info { font-size: 19px; margin: 15px 2px; padding: 9px 10px }
-    #reset { font-size: 18px; padding: 6px }
     section h2 { font-size: 26px }
     section h2 small { font-size: 16px; vertical-align: 2px }
     section .line span { font-size: 11px }
@@ -231,8 +228,6 @@ dialog{width:min(95vw,650px);padding:20px 24px}dialog:has(.routes) .portrait{flo
 }
 #advancedTitle { display:none }
 body:has(#jump:not([hidden])) #advancedTitle { display:list-item; color:var(--mint); font:20px var(--pixel); padding:9px 0 }
-body:has(#jump:not([hidden])) #info { margin:3px 2px 14px; padding:5px 9px; font-size:19px }
-body:has(#jump:not([hidden])) #reset { padding:3px 7px; font-size:17px }
 #boxes:has(.pcbox) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,333px),1fr)); gap:16px; align-items:start }
 .pcbox {
   --rim:#79e1cb; --wall:#123235; --bar:#206963;
@@ -298,8 +293,6 @@ body:has(#jump:not([hidden])) #reset { padding:3px 7px; font-size:17px }
   #filters button:focus-visible { outline-offset:-2px }
   #advancedTitle { display:list-item; color:var(--mint); font:20px var(--pixel); padding:10px 0 }
   #advanced[open] { margin-bottom:12px }
-  #info { margin:3px 2px 14px; padding:6px 9px; font-size:18px }
-  #reset { padding:4px 7px; font-size:17px }
 }
 #advanced:not([open]) #advancedTitle { display:list-item; color:var(--mint); font:20px var(--pixel); padding:10px 0 }
 
@@ -351,10 +344,10 @@ body:has(#jump:not([hidden])) #reset { padding:3px 7px; font-size:17px }
   .route {grid-template-columns:23px minmax(0,1fr); overflow-wrap:anywhere}
   .key>* {max-width:100%; min-width:0}
 }
-</style><div class="sitenav" role="navigation" aria-label="Tracker pages"><a href="./index.html?v=9a5b6e75f320" aria-current="page">PC Boxes</a><a href="./shiny-living-dex-plan.html?v=9a5b6e75f320">Hunt Log</a><a href="./portal-picks.html?v=9a5b6e75f320">Portals</a></div>
+</style><div class="sitenav" role="navigation" aria-label="Tracker pages"><a href="./index.html?v=ba80daaf5926" aria-current="page">PC Boxes</a><a href="./shiny-living-dex-plan.html?v=ba80daaf5926">Hunt Log</a><a href="./portal-picks.html?v=ba80daaf5926">Portals</a></div>
 <header><div><div><div class="eyebrow">NATIONAL POKÉDEX</div><h1>Shiny Dex</h1><p id="total"></p></div><div class="hero" id="hero"></div><div class="progress" id="progress"></div></div></header>
 <div class="tools"><div><div id="filters"></div><input type="search" id="search" placeholder="Find a Pokémon…" aria-label="Search by name, family or National number"><button type="button" id="layout" role="switch" aria-checked="false" aria-label="Switch between Regional and Box views" aria-controls="boxes"><span title="Regional"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>Regional</span><span title="Box"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M2 2h5v5H2zm7.5 0h5v5h-5zM17 2h5v5h-5zM2 9.5h5v5H2zm7.5 0h5v5h-5zM17 9.5h5v5h-5zM2 17h5v5H2zm7.5 0h5v5h-5zM17 17h5v5h-5z"/></svg>Box</span></button><div class="generation"><span id="genLabel" aria-hidden="true">All gens</span><select id="gen" aria-label="Generation"><option value="0">All generations</option></select></div></div></div>
-<main><select id="jump" aria-label="Jump to box" hidden></select><details id="advanced" open><summary id="advancedTitle">Hunt filters</summary><div class="key"><select id="bygame" aria-label="Compare available game routes"><option value="">All games</option></select><label><input type="checkbox" id="first" disabled> Top choice only</label><label><input type="checkbox" id="native"> Hide conditional routes</label></div><div id="key" class="key" role="group" aria-label="Hunt availability"></div></details><div class="line" id="info"><span id="result" aria-live="polite"></span><button id="reset">Reset</button></div><div id="boxes"></div>
+<main><select id="jump" aria-label="Jump to box" hidden></select><details id="advanced" open><summary id="advancedTitle">Hunt filters</summary><div class="key"><select id="bygame" aria-label="Compare available game routes"><option value="">All games</option></select><label><input type="checkbox" id="first" disabled> Top choice only</label><label><input type="checkbox" id="native"> Hide conditional routes</label></div><div id="key" class="key" role="group" aria-label="Hunt availability"></div></details><div class="line" id="info"><span id="result" aria-live="polite"></span><button id="reset">Clear filters</button></div><div id="boxes"></div>
 <footer><p>The red and violet Terastal symbol indicates Scarlet/Violet compatibility. The green Z-A mark indicates Legends: Z-A compatibility. Both apply at species level, including DLC and transfers. Individual forms and transfer directions can have restrictions. <a href="https://www.serebii.net/scarletviolet/unobtainable.shtml">SV exclusions</a> · <a href="https://www.serebii.net/legendsz-a/availablepokemon.shtml">Lumiose</a> · <a href="https://www.serebii.net/legendsz-a/hyperspacepokedex.shtml">Hyperspace</a></p><br>One slot per species. Icons show the default shiny form even if you own a regional variant. “Evolve” reserves a spare for that slot. “Missing” includes species without a repeatable shiny hunt. Locked means no verified US shiny release outside Pokémon GO. Past US events count even if a transfer to HOME is impossible. Release flags apply to species, not individual forms. Owned Pokémon never display a lock. <a href="https://www.serebii.net/shiny.shtml">Release reference</a>. This is a snapshot of your screenshots and reported catches.
 <details><summary>Sprite credits and license</summary>Shiny icons from <a href="https://github.com/darknesspwnsu/pokesprite-v2">PokéSprite v2</a>, based on <a href="https://github.com/msikma/pokesprite">PokéSprite</a> and their contributors. Includes community-made shiny palettes. Pokémon and character artwork belong to their respective rights holders.<pre>#### The MIT License (MIT)
 
@@ -470,7 +463,8 @@ function render(){
  const choices={huntable:'Huntable',limited:'No repeatable hunt'};
  $('key').innerHTML=Object.keys(choices).map(s=>'<button data-mode="'+s+'" aria-pressed="'+(mode===s)+'">'+marker(s==='huntable'?'':s)+' '+choices[s]+' <b>'+a.filter(r=>matches(r,s)).length+'</b></button>').join('')+'<span class="note">Hunts include conditional routes. Tap again to clear.</span>';
  const shown=a.filter(r=>matches(r,mode));
- $('result').textContent=shown.length+' shown • Choose a Pokémon to view its summary.';
+ $('info').hidden=!(query||g||mode!=='all'||$('bygame').value||$('native').checked);
+ $('result').textContent=shown.length+(shown.length===1?' match':' matches');
  layout.setAttribute('aria-checked',String(boxed));
  $('genLabel').textContent=g?'Gen '+g:'All gens';
  jump.hidden=!boxed;
@@ -478,7 +472,6 @@ function render(){
  const phone=typeof matchMedia==='function' && matchMedia('(max-width:600px)').matches;
  if(advanced.boxMode!==boxed){advanced.open=!boxed&&!phone;advanced.boxMode=boxed}
  $('advancedTitle').textContent='Hunt filters'+($('bygame').value||$('native').checked||['limited','huntable'].includes(mode)?' · Active':'');
- if(boxed)$('result').textContent=shown.length+' shown · Fixed Dex slots';
  $('boxes').innerHTML=(boxed?pcBoxes(shown):regions.map((n,i)=>{
  const sub=shown.filter(r=>r.gen===i);if(!sub.length)return '';
  const group=data.filter(r=>r.gen===i),left=count(group,'missing');

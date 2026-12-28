@@ -59,7 +59,7 @@
   .sitenav { gap: clamp(6px, 4vw, 44px); padding: 9px 0; border-bottom: 2px solid #343434 }
   .sitenav a { font: 24px/1 var(--pixel); padding: 5px 8px; border-radius: 3px }
   .sitenav a[aria-current]::before { content: ""; display: inline-block; border: 6px solid transparent; border-left: 8px solid; border-right: 0; margin-right: 6px }
-  h1, h2, dialog:has(.routes) h2, article h3, .cards b, .routes h3, .progress .line, #filters button, #reset {
+  h1, h2, dialog:has(.routes) h2, article h3, .cards b, .routes h3, .progress .line, #filters button {
     font-family: var(--pixel); font-weight: 400; letter-spacing: .01em; line-height: 1
   }
   h1 { font-size: clamp(42px,6vw,68px); color: var(--gold); text-shadow: 0 3px #895321; margin: 3px 0 7px }
@@ -83,15 +83,14 @@
   .hero { position: relative }
   .hero::after,.hero::before { content: "✦"; color: var(--gold); position:absolute; top: 8%; left: 20%; font-size: 19px }
   .hero::after { left: 79%; top: 64%; font-size: 14px }
-  #filters button, #reset { font-size: 21px; border-radius: 5px; padding: 7px 11px }
+  #filters button { font-size: 21px; border-radius: 5px; padding: 7px 11px }
   #filters button span { font: 600 12px system-ui; vertical-align: 2px }
-  #info, .bank, #bio aside {
+  .bank, #bio aside {
     border: 2px solid #121212; border-radius: 7px; padding: 10px 12px;
     box-shadow: 0 0 0 2px #ddd, inset 0 0 0 2px #636363;
     background: #161616; color: #fff
   }
-  #info { font: 22px/1.05 var(--pixel); margin: 20px 2px; gap: 9px }
-  #result::after { content: ""; display: inline-block; margin-left: 6px; border: 6px solid transparent; border-top: 7px solid #ff6565; border-bottom: 0 }
+  #reset:hover, #reset:focus-visible { color:var(--mint) }
   section .line { border-bottom: 2px dashed #434343; padding-bottom: 6px }
   section h2::before { width: 19px; height: 19px }
   section h2 small { color: var(--mint); font: 19px var(--pixel); vertical-align: 3px; margin-right: 5px }
@@ -120,8 +119,6 @@
     #filters button span { font-size: 11px }
     .key { margin-top: 10px }
     .key span.note { font-size: 12px }
-    #info { font-size: 19px; margin: 15px 2px; padding: 9px 10px }
-    #reset { font-size: 18px; padding: 6px }
     section h2 { font-size: 26px }
     section h2 small { font-size: 16px; vertical-align: 2px }
     section .line span { font-size: 11px }
@@ -173,8 +170,6 @@
 }
 #advancedTitle { display:none }
 body:has(#jump:not([hidden])) #advancedTitle { display:list-item; color:var(--mint); font:20px var(--pixel); padding:9px 0 }
-body:has(#jump:not([hidden])) #info { margin:3px 2px 14px; padding:5px 9px; font-size:19px }
-body:has(#jump:not([hidden])) #reset { padding:3px 7px; font-size:17px }
 #boxes:has(.pcbox) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,333px),1fr)); gap:16px; align-items:start }
 .pcbox {
   --rim:#79e1cb; --wall:#123235; --bar:#206963;
@@ -240,8 +235,6 @@ body:has(#jump:not([hidden])) #reset { padding:3px 7px; font-size:17px }
   #filters button:focus-visible { outline-offset:-2px }
   #advancedTitle { display:list-item; color:var(--mint); font:20px var(--pixel); padding:10px 0 }
   #advanced[open] { margin-bottom:12px }
-  #info { margin:3px 2px 14px; padding:6px 9px; font-size:18px }
-  #reset { padding:4px 7px; font-size:17px }
 }
 #advanced:not([open]) #advancedTitle { display:list-item; color:var(--mint); font:20px var(--pixel); padding:10px 0 }
 
