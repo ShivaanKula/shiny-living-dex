@@ -25,9 +25,9 @@
   .tools { background: var(--panel); box-shadow: 0 3px 12px #0004 }
   .tools button[aria-pressed=true] { background: var(--mint); color: var(--base); border-color: var(--mint) }
   .key button[aria-pressed=true], #family .slot[aria-current=true] { box-shadow: 0 0 0 2px var(--mint); outline: none }
-  .owned { --tone: #89ebcc; --edge: #295a52 }
-  .evolve { --tone: #d9baff; --edge: #554172 }
-  .missing { --tone: #ffce75; --edge: #d78434 }
+  .owned, #filters [data-mode="owned"] { --tone: #89ebcc; --edge: #295a52 }
+  .evolve, #filters [data-mode="evolve"] { --tone: #d9baff; --edge: #554172 }
+  .missing, #filters [data-mode="missing"] { --tone: #ffce75; --edge: #d78434 }
   .slot { background: var(--panel); box-shadow: 0 2px 4px #0002 }
   .slot.missing { background: #24190f }
   .slot:has(.flag.locked) {
@@ -220,8 +220,6 @@ body:has(#jump:not([hidden])) #reset { padding:3px 7px; font-size:17px }
     font-size:clamp(16px,4.8vw,19px); white-space:nowrap; border-radius:6px
   }
   #filters button span { margin:0; font:600 12px/1.1 system-ui; font-variant-numeric:tabular-nums; color:#bbb; opacity:1 }
-  #filters button[aria-pressed=true] { background:var(--mint); color:#071410 }
-  #filters button[aria-pressed=true] span { color:#154c41 }
   #filters button:focus-visible { outline-offset:-2px }
   #advancedTitle { display:list-item; color:var(--mint); font:20px var(--pixel); padding:10px 0 }
   #advanced[open] { margin-bottom:12px }
@@ -229,3 +227,14 @@ body:has(#jump:not([hidden])) #reset { padding:3px 7px; font-size:17px }
   #reset { padding:4px 7px; font-size:17px }
 }
 #advanced:not([open]) #advancedTitle { display:list-item; color:var(--mint); font:20px var(--pixel); padding:10px 0 }
+
+@media screen {
+  #filters [data-mode="all"] { --tone:#efefef; --edge:#555 }
+  #filters button {
+    color:var(--tone); border-color:var(--edge);
+    background:color-mix(in srgb,var(--tone) 10%,#090909)
+  }
+  #filters button span { color:inherit; opacity:.92 }
+  #filters button[aria-pressed=true] { background:var(--tone); border-color:var(--tone); color:#101010 }
+  #filters button:hover { border-color:var(--tone) }
+}
