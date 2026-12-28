@@ -206,3 +206,26 @@ body:has(#jump:not([hidden])) #reset { padding:3px 7px; font-size:17px }
 .pcstats b { font:17px/1 var(--pixel);color:var(--rim) }
 .pcstats span {flex:none}
 @media print { .pcbox {break-inside:avoid} }
+
+/* Keep the four collection filters visible together on phones. */
+@media screen and (max-width:600px) {
+  .tools>div { gap:6px; padding:6px 0 }
+  #filters {
+    grid-template-columns:repeat(4,minmax(0,1fr)); gap:0;
+    border:1px solid #404040; border-radius:8px; background:#090909;
+  }
+  #filters button {
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-height:44px; gap:1px; padding:2px 0; border:0; background:transparent;
+    font-size:clamp(16px,4.8vw,19px); white-space:nowrap; border-radius:6px
+  }
+  #filters button span { margin:0; font:600 12px/1.1 system-ui; font-variant-numeric:tabular-nums; color:#bbb; opacity:1 }
+  #filters button[aria-pressed=true] { background:var(--mint); color:#071410 }
+  #filters button[aria-pressed=true] span { color:#154c41 }
+  #filters button:focus-visible { outline-offset:-2px }
+  #advancedTitle { display:list-item; color:var(--mint); font:20px var(--pixel); padding:10px 0 }
+  #advanced[open] { margin-bottom:12px }
+  #info { margin:3px 2px 14px; padding:6px 9px; font-size:18px }
+  #reset { padding:4px 7px; font-size:17px }
+}
+#advanced:not([open]) #advancedTitle { display:list-item; color:var(--mint); font:20px var(--pixel); padding:10px 0 }
