@@ -1,4 +1,282 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your shiny living-dex plan</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" href="./icon-192.png"><meta name="apple-mobile-web-app-title" content="Shiny Dex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark"><style>body{font:16px/1.55 system-ui,sans-serif;background:#f4f7fb;color:#172335;margin:0;padding:32px;max-width:1250px;margin:auto}h1{font-size:34px;margin-bottom:4px}h2{margin-top:36px}p,li{max-width:1080px}.bank{padding:14px 18px;border-left:4px solid #006c72;background:#e3f2f0}.subtitle,small{color:#516176}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}.cards div{background:white;border:1px solid #d5dfeb;border-radius:14px;padding:18px}.cards b{display:block;font-size:32px;color:#006c72}table{border-collapse:collapse;width:100%;background:#fff;font-size:14px}th,td{border-bottom:1px solid #d9e2ec;padding:12px;vertical-align:top;text-align:left}th{background:#e5eef5}a{color:#07637c}small{display:block;font-size:13px;margin-top:5px}.controls{display:flex;gap:10px;flex-wrap:wrap;background:#f4f7fb;padding:15px 0;position:sticky;top:0}input,select{font:inherit;padding:10px;border:1px solid #b9c9d9;border-radius:7px}input{flex:1;min-width:220px}[hidden]{display:none!important}@media(max-width:700px){body{padding:15px}.cards{grid-template-columns:repeat(2,1fr)}table{font-size:12px}th,td{padding:7px}h1{font-size:27px}}</style><style>.sitenav{display:flex;background:#000000;justify-content:center;align-items:center;padding:9px 4px;gap:clamp(6px,3vw,32px)}.sitenav a{font:600 clamp(12px,2vw,15px) system-ui;color:white;text-decoration:none;padding:7px 8px;border-radius:7px}.sitenav a[aria-current],.sitenav a:hover{color:#000000;background:#89ebcc}</style><link rel="stylesheet" href="./dark.css?v=statuscolors"><div class="sitenav" role="navigation" aria-label="Tracker pages"><a href="./index.html">PC Boxes</a><a href="./shiny-living-dex-plan.html" aria-current="page">Hunt Log</a><a href="./portal-picks.html">Portals</a></div><main><h1>Trainer’s Hunt Log</h1><p class="subtitle">Based on 10 HOME screenshots and your catch updates • Shiny Charm in eight games including Shining Pearl (breeding only) • Silver on 3DS has no Charm • Legends: Arceus without Charm • all owned DLC</p>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your shiny living-dex plan</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" href="./icon-192.png"><meta name="apple-mobile-web-app-title" content="Shiny Dex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark"><style>body{font:16px/1.55 system-ui,sans-serif;background:#f4f7fb;color:#172335;margin:0;padding:32px;max-width:1250px;margin:auto}h1{font-size:34px;margin-bottom:4px}h2{margin-top:36px}p,li{max-width:1080px}.bank{padding:14px 18px;border-left:4px solid #006c72;background:#e3f2f0}.subtitle,small{color:#516176}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}.cards div{background:white;border:1px solid #d5dfeb;border-radius:14px;padding:18px}.cards b{display:block;font-size:32px;color:#006c72}table{border-collapse:collapse;width:100%;background:#fff;font-size:14px}th,td{border-bottom:1px solid #d9e2ec;padding:12px;vertical-align:top;text-align:left}th{background:#e5eef5}a{color:#07637c}small{display:block;font-size:13px;margin-top:5px}.controls{display:flex;gap:10px;flex-wrap:wrap;background:#f4f7fb;padding:15px 0;position:sticky;top:0}input,select{font:inherit;padding:10px;border:1px solid #b9c9d9;border-radius:7px}input{flex:1;min-width:220px}[hidden]{display:none!important}@media(max-width:700px){body{padding:15px}.cards{grid-template-columns:repeat(2,1fr)}table{font-size:12px}th,td{padding:7px}h1{font-size:27px}}</style><style>.sitenav{display:flex;background:#000000;justify-content:center;align-items:center;padding:9px 4px;gap:clamp(6px,3vw,32px)}.sitenav a{font:600 clamp(12px,2vw,15px) system-ui;color:white;text-decoration:none;padding:7px 8px;border-radius:7px}.sitenav a[aria-current],.sitenav a:hover{color:#000000;background:#89ebcc}</style><style>@media screen {
+  :root {
+    color-scheme: dark;
+    --base: #000000;
+    --panel: #101010;
+    --raised: #1b1b1b;
+    --line: #383838;
+    --text: #f5f5f5;
+    --quiet: #bfbfbf;
+    --mint: #89ebcc;
+    background: var(--base);
+    accent-color: var(--mint);
+  }
+  body, nav, .controls { background: var(--base); color: var(--text) }
+  header, .sitenav { background: var(--base) }
+  .meter { background: #383838 }
+  .progress span, header p { color: #dedede }
+  .sitenav a[aria-current], .sitenav a:hover { background: var(--mint); color: var(--base) }
+  a, .tag, .cards b, .routes summary { color: var(--mint) }
+  .subtitle, small, footer, #info, section .line span, .key span.note, .num { color: var(--quiet) }
+  header small { color: var(--mint) }
+  button, input, select, .key button { background: var(--raised); color: var(--text); border-color: #505050 }
+  input::placeholder { color: var(--quiet); opacity: 1 }
+  button:hover, .slot:hover, article.best { border-color: var(--mint) }
+  .tools { background: var(--panel); box-shadow: 0 3px 12px #0004 }
+  .tools button[aria-pressed=true] { background: var(--mint); color: var(--base); border-color: var(--mint) }
+  .key button[aria-pressed=true], #family .slot[aria-current=true] { box-shadow: 0 0 0 2px var(--mint); outline: none }
+  .owned, #filters [data-mode="owned"] { --tone: #89ebcc; --edge: #295a52 }
+  .evolve, #filters [data-mode="evolve"] { --tone: #d9baff; --edge: #554172 }
+  .missing, #filters [data-mode="missing"] { --tone: #ffce75; --edge: #d78434 }
+  .slot { background: var(--panel); box-shadow: 0 2px 4px #0002 }
+  .slot.missing { background: #24190f }
+  .slot:has(.flag.locked) {
+    --edge: #ed527b;
+    background: #300f1b;
+  }
+  .slot.missing:has(.flag.locked), #bio .badge.missing:has(+ .flag.locked) { --tone: #ff97b1 }
+  .flag.locked { background: #b52450; color: white }
+  .slot:hover { box-shadow: 0 4px 12px #0005 }
+  dialog, .cards div, table, article { background: var(--panel); color: var(--text); border-color: var(--line) }
+  dialog::backdrop { background: #000000cc }
+  #bio aside, .pics, th, .rank { background: var(--raised); color: var(--text) }
+  .route, th, td { border-color: var(--line) }
+  .route.top, .bank { background: #10312f; border-color: #409881 }
+  .top .rank { background: var(--mint); color: var(--base) }
+  .odds { color: #94daff }
+  .route p, .routes details, .routes aside { color: #dadada }
+  .route em { background: #473524; color: #ffda9e }
+}
+@media screen and (max-width:600px) { .tools select { width: 45% } }
+
+@font-face {
+  font-family: Jersey;
+  src: url("./Jersey10-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@media screen {
+  :root { --pixel: Jersey, monospace; --gold: #ffda63 }
+  .sitenav { gap: clamp(6px, 4vw, 44px); padding: 9px 0; border-bottom: 2px solid #343434 }
+  .sitenav a { font: 24px/1 var(--pixel); padding: 5px 8px; border-radius: 3px }
+  .sitenav a[aria-current]::before { content: ""; display: inline-block; border: 6px solid transparent; border-left: 8px solid; border-right: 0; margin-right: 6px }
+  h1, h2, dialog:has(.routes) h2, article h3, .cards b, .routes h3, .progress .line, #filters button, #reset {
+    font-family: var(--pixel); font-weight: 400; letter-spacing: .01em; line-height: 1
+  }
+  h1 { font-size: clamp(42px,6vw,68px); color: var(--gold); text-shadow: 0 3px #895321; margin: 3px 0 7px }
+  h2, dialog:has(.routes) h2 { font-size: 32px }
+  article h3, .routes h3 { font-size: 25px }
+  .cards b { font-size: 42px }
+  .eyebrow, header small { color: var(--mint); font: 18px/1 var(--pixel); letter-spacing: .07em }
+  .eyebrow::before, section h2::before, article h3::before {
+    content: ""; display: inline-block; width: .85em; height: .85em; margin-right: .36em; vertical-align: -.04em;
+    background: radial-gradient(circle,white 0 15%,#121212 16% 30%,transparent 31%),linear-gradient(#ff5656 43%,#121212 43% 57%,#fff 57%);
+    border-radius: 50%; box-shadow: 0 0 0 1px #888
+  }
+  header:has(.hero) { border-bottom: 2px solid #444 }
+  header>div { padding: 19px 0 }
+  .progress .line { font-size: 26px }
+  .progress strong,.progress b { font-weight: 400 }
+  .progress .line b { color: var(--gold) }
+  .meter { height: 15px; padding: 2px; background: #282828; border: 2px solid #bababa; margin: 5px 0 }
+  .meter i { border-radius: 6px 0 0 6px; background: #56e8af }
+  .meter i,.meter b { box-shadow: inset 0 -3px #0003 }
+  .hero { position: relative }
+  .hero::after,.hero::before { content: "✦"; color: var(--gold); position:absolute; top: 8%; left: 20%; font-size: 19px }
+  .hero::after { left: 79%; top: 64%; font-size: 14px }
+  #filters button, #reset { font-size: 21px; border-radius: 5px; padding: 7px 11px }
+  #filters button span { font: 600 12px system-ui; vertical-align: 2px }
+  #info, .bank, #bio aside {
+    border: 2px solid #121212; border-radius: 7px; padding: 10px 12px;
+    box-shadow: 0 0 0 2px #ddd, inset 0 0 0 2px #636363;
+    background: #161616; color: #fff
+  }
+  #info { font: 22px/1.05 var(--pixel); margin: 20px 2px; gap: 9px }
+  #result::after { content: ""; display: inline-block; margin-left: 6px; border: 6px solid transparent; border-top: 7px solid #ff6565; border-bottom: 0 }
+  section .line { border-bottom: 2px dashed #434343; padding-bottom: 6px }
+  section h2::before { width: 19px; height: 19px }
+  section h2 small { color: var(--mint); font: 19px var(--pixel); vertical-align: 3px; margin-right: 5px }
+  .slot { border-radius: 7px; box-shadow: inset 0 -3px #0006 }
+  .slot:hover, .slot:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px }
+  .slot strong { font: 21px/1 var(--pixel); letter-spacing: 0 }
+  #family strong { font: 18px/1 var(--pixel) }
+  dialog { border: 2px solid #777; border-radius: 10px }
+  dialog h2 { color: var(--gold) }
+  .pics, article, .cards div { border-radius: 7px }
+  @media(max-width:960px) {
+    header>div { display:grid; grid-template-columns: 1.12fr 1fr; gap: 10px 0; align-items:center; padding: 14px 0 }
+    .hero { display:flex; justify-content:center; min-width:0 }
+    .hero img { width: 38%; max-width: 102px; margin: 0 -5% }
+    .hero img:nth-child(2) { width: 48%; max-width:124px }
+    .progress { grid-column: 1/-1; width: 100%; margin: 0 }
+    .hero::before { top: -5% }
+    .hero::after { top: 70% }
+  }
+  @media(max-width:600px) {
+    .sitenav a { font-size: 21px; padding: 5px 6px }
+    .eyebrow { font-size: 16px }
+    #total,.progress span { font-size: 12px }
+    .progress .line { font-size: 23px }
+    #filters button { padding: 5px 2px; font-size: 19px }
+    #filters button span { font-size: 11px }
+    .key { margin-top: 10px }
+    .key span.note { font-size: 12px }
+    #info { font-size: 19px; margin: 15px 2px; padding: 9px 10px }
+    #reset { font-size: 18px; padding: 6px }
+    section h2 { font-size: 26px }
+    section h2 small { font-size: 16px; vertical-align: 2px }
+    section .line span { font-size: 11px }
+    .slot strong { font-size: clamp(14px,4.5vw,20px) }
+    #family strong { font-size: clamp(13px,3.6vw,17px) }
+    .slot img { width: min(90%, 104px) }
+  }
+}
+@media screen {
+  .slot strong.longname { font-size: 17px; white-space: normal; overflow-wrap: anywhere }
+  #family strong.longname { font-size: 15px }
+  .hero::after { left: 91%; top: 38% }
+  @media (max-width:600px) {
+    .slot strong.longname { font-size: clamp(13px,4vw,17px) }
+    #family strong.longname { font-size: 13px }
+    header:has(>small) { padding: 18px 0 8px }
+    header:has(>small) h1 { font-size: clamp(30px,9vw,42px) }
+    main>h1 { margin-top: 16px }
+  }
+}
+
+.layouts { display:flex; align-items:center; gap:8px; min-width:0 }
+#layout { display:grid;grid-template-columns:1.25fr 1fr; width:176px; max-width:100%; padding:3px; background:#090909; border:1px solid #505050; border-radius:7px; flex:none }
+#layout span { font:20px/1.15 var(--pixel); padding:3px 6px; border-radius:4px; color:#ccc }
+#layout[aria-checked=false] span:first-child,#layout[aria-checked=true] span:last-child {background:var(--mint);color:#000}
+#layout:hover {border-color:var(--mint)}
+.tools .layouts select { width:auto; min-width:0; max-width:205px; padding:7px 6px }
+@media (max-width:960px) {
+  .tools .layouts { width:100%; order:4 }
+  .tools .layouts select { flex:1 1 0; max-width:210px; font-size:16px; padding:5px 2px }
+  .tools .layouts #layout { width:min(48%,176px) }
+}
+#advancedTitle { display:none }
+body:has(#jump:not([hidden])) #advancedTitle { display:list-item; color:var(--mint); font:20px var(--pixel); padding:9px 0 }
+body:has(#jump:not([hidden])) #info { margin:3px 2px 14px; padding:5px 9px; font-size:19px }
+body:has(#jump:not([hidden])) #reset { padding:3px 7px; font-size:17px }
+#boxes:has(.pcbox) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,333px),1fr)); gap:16px; align-items:start }
+.pcbox {
+  --rim:#79e1cb; --wall:#123235; --bar:#206963;
+  margin:0 auto; width:100%; max-width:485px; border-radius:12px;
+  border:2px solid var(--rim); padding:3px; background:#080e11;
+  box-shadow:inset 0 0 0 1px #000; overflow:hidden
+}
+.pcbox:nth-child(3n+2) { --rim:#88c8ff; --wall:#12293e; --bar:#27557a }
+.pcbox:nth-child(3n) { --rim:#c0a6ff; --wall:#2b2143; --bar:#604592 }
+.pcbox:focus { outline:none }
+.pcbox h2 {
+  border-radius:7px 7px 2px 2px; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(#fff2 0 48%,#0001 48%),var(--bar);
+  font:24px/1.2 var(--pixel); letter-spacing:.06em; text-transform:uppercase;
+  text-shadow:0 2px #0009; gap:12px; padding:1px 0 3px; border-top:2px solid #fff5
+}
+.pcbox h2::before,.pcbox h2::after {
+  content:""; width:19%; height:6px; margin:0; border-radius:0; box-shadow:none;
+  background:repeating-linear-gradient(115deg,var(--rim) 0 5px,transparent 5px 9px); opacity:.65
+}
+.tray {
+  display:grid; grid-template-columns:repeat(6,1fr); isolation:isolate; position:relative;
+  margin:3px 0; border-radius:3px; background:var(--wall);
+  box-shadow:inset 0 0 12px #0006; overflow:hidden
+}
+.tray::before {
+  content:""; position:absolute; width:48%; aspect-ratio:1; border-radius:50%;
+  left:26%; top:50%; transform:translateY(-50%); z-index:-1; opacity:.095;
+  background:radial-gradient(circle,var(--rim) 0 16%,var(--wall) 16% 24%,var(--rim) 24% 31%,transparent 31%),
+    linear-gradient(transparent 46%,var(--rim) 46% 54%,transparent 54%),
+    radial-gradient(circle,transparent 59%,var(--rim) 59%);
+}
+.tray>* { aspect-ratio:1.15; min-width:0; width:100%; position:relative; border:0; padding:0; border-radius:0; background:transparent }
+.tray>:is(:nth-child(12n+1),:nth-child(12n+3),:nth-child(12n+5),:nth-child(12n+8),:nth-child(12n+10),:nth-child(12n+12)) {background:#fff1}
+.tray .cell img { position:absolute; width:121%; max-width:none; left:-10.5%; top:50%; transform:translateY(-63%); pointer-events:none; filter:drop-shadow(0 2px 0 #0007) }
+.cell>span { position:absolute; bottom:2px; right:2px; color:var(--tone); background:#070a0df0; font:bold 11px/13px system-ui; width:13px; border-radius:50% }
+.cell.missing { box-shadow:inset 0 0 0 1px #e79c4dbb,inset 0 0 0 50px #53270072 }
+.cell.evolve { box-shadow:inset 0 0 0 1px #cd9fffaa,inset 0 0 0 50px #55158455 }
+.cell:has(.locked) { box-shadow:inset 0 0 0 1px #ed527b,inset 0 0 0 50px #9e184677 }
+.cell>.flag { font-size:0; gap:0; padding:2px; width:15px; color:white; line-height:0; border-radius:4px }
+.cell>.flag.limited { background:#285990 }
+.cell>.flag svg { width:11px;height:11px }
+.tray .cell:is(:hover,:focus-visible) { outline:3px solid var(--gold);outline-offset:-3px; z-index:1; background:#fff2 }
+.vacant {display:grid;place-items:center;font:10px monospace;color:#ffffff88}
+.pcstats { display:flex;justify-content:space-between;align-items:center;gap:4px;padding:2px 6px;font-size:11px;color:#ddd }
+.pcstats b { font:17px/1 var(--pixel);color:var(--rim) }
+.pcstats span {flex:none}
+@media print { .pcbox {break-inside:avoid} }
+
+/* Keep the collection filters visible together on phones. */
+@media screen and (max-width:600px) {
+  .tools>div { gap:6px; padding:6px 0 }
+  #filters {
+    grid-template-columns:.78fr 1fr 1fr 1.12fr 44px; gap:0;
+    border:1px solid #404040; border-radius:8px; background:#090909;
+  }
+  #filters button {
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-height:44px; gap:1px; padding:2px 0; border:0; background:transparent;
+    font-size:clamp(14px,4.45vw,19px); white-space:nowrap; border-radius:6px
+  }
+  #filters button span { margin:0; font:600 12px/1.1 system-ui; font-variant-numeric:tabular-nums; color:#bbb; opacity:1 }
+  #filters button:focus-visible { outline-offset:-2px }
+  #advancedTitle { display:list-item; color:var(--mint); font:20px var(--pixel); padding:10px 0 }
+  #advanced[open] { margin-bottom:12px }
+  #info { margin:3px 2px 14px; padding:6px 9px; font-size:18px }
+  #reset { padding:4px 7px; font-size:17px }
+}
+#advanced:not([open]) #advancedTitle { display:list-item; color:var(--mint); font:20px var(--pixel); padding:10px 0 }
+
+@media screen {
+  #filters [data-mode="all"] { --tone:#efefef; --edge:#555; --tint:#1e1e1e }
+  #filters [data-mode="owned"] { --tint:#103e32 }
+  #filters [data-mode="evolve"] { --tint:#392451 }
+  #filters [data-mode="missing"] { --tint:#4a2b0d }
+  #filters [data-mode="locked"] { --tone:#ff97b1; --edge:#ed527b; --tint:#50152b }
+  #filters svg { vertical-align:middle; flex:none }
+  #filters button {
+    color:var(--tone); border-color:var(--edge);
+    -webkit-appearance:none; appearance:none; -webkit-text-fill-color:currentColor; background:var(--tint); min-width:0
+  }
+  #filters button span { color:inherit; opacity:.92 }
+  #filters button[aria-pressed=true] { background:var(--tone); border-color:var(--tone); color:#101010 }
+  #filters button:hover { border-color:var(--tone) }
+}
+
+@media screen and (max-width:700px) {
+  html { -webkit-text-size-adjust:100%; text-size-adjust:100% }
+  body:has(#dex) { padding:0 12px 24px; overflow-wrap:anywhere }
+  main:has(#dex) .cards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:16px 0 }
+  main:has(#dex) .cards div {padding:12px}
+  .controls {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:6px; padding:8px 0; z-index:2}
+  .controls :is(input,select) {min-width:0;max-width:100%;width:100%;box-sizing:border-box;font-size:16px;padding:8px 5px}
+  .controls #q,.controls #count {grid-column:1/-1}
+  .controls #count {font-size:13px;color:var(--quiet)}
+  main>table,main>table tbody {display:block;background:transparent}
+  main>table thead {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  main>table tr:not([hidden]) {
+    display:grid; grid-template-columns:auto minmax(0,1fr); gap:8px 12px; align-items:start;
+    margin-bottom:10px; padding:12px; border:1px solid #383838; border-radius:10px;
+    background:var(--panel); font-size:14px
+  }
+  main>table td {min-width:0; padding:0; border:0; overflow-wrap:anywhere}
+  main>table:not(#dex) tr:not([hidden]) {grid-template-columns:minmax(0,1fr) auto}
+  main>table:not(#dex) td:first-child {font:23px/1 var(--pixel); color:var(--mint)}
+  main>table:not(#dex) td:nth-child(2) {color:var(--quiet)}
+  main>table:not(#dex) td:nth-child(2)::after {content:" assigned"}
+  #dex td:first-child {color:var(--quiet);font:14px/1.8 monospace}
+  #dex td:nth-child(2) a:first-child {font:23px/1 var(--pixel); text-decoration:none}
+  #dex td:nth-child(2) small {display:inline; margin-left:7px}
+  #dex td:nth-child(3) {color:var(--quiet);max-width:95px}
+  #dex td:nth-child(4) {color:var(--gold);font-weight:700}
+  main>table td:last-child {grid-column:1/-1;border-top:1px solid #353535;padding-top:8px}
+  #dex td:last-child small {font-size:14px}
+  #dex tr[data-locked="1"] td:nth-child(3) {color:#ff97b1}
+  .route {grid-template-columns:23px minmax(0,1fr); overflow-wrap:anywhere}
+  .key>* {max-width:100%; min-width:0}
+}
+</style><div class="sitenav" role="navigation" aria-label="Tracker pages"><a href="./index.html">PC Boxes</a><a href="./shiny-living-dex-plan.html" aria-current="page">Hunt Log</a><a href="./portal-picks.html">Portals</a></div><main><h1>Trainer’s Hunt Log</h1><p class="subtitle">Based on 10 HOME screenshots and your catch updates • Shiny Charm in eight games including Shining Pearl (breeding only) • Silver on 3DS has no Charm • Legends: Arceus without Charm • all owned DLC</p>
 <div class="cards"><div><b>685</b>shiny individuals tracked</div><div><b>474</b>species already owned</div><div><b>99</b>more species via duplicates</div><div><b>452</b>species slots still missing</div></div>
 <p><strong>Scope:</strong> One shiny per National Pokédex species, #1–1025. A regional form counts toward its species. Genders, Mega Evolutions, Gigantamax, alternate sizes and patterns, and battle forms share their species slot. The initial 536 Pokémon came from your HOME screenshots. The current totals also include confirmed catches, even before you move them to HOME. Each spare Pokémon can fill one evolution slot.</p>
 <p><strong>Shining Pearl alternatives</strong> • Choose “Shining Pearl options” for the six former 3DS priorities. Huntail and Gorebyss require trade evolutions in Shining Pearl. Ultra Moon offers solo SOS hunts. The Shiny Charm boosts breeding only in Shining Pearl.</p>
