@@ -145,16 +145,33 @@
   }
 }
 
-.layouts { display:flex; align-items:center; gap:8px; min-width:0 }
 #layout { display:grid;grid-template-columns:1.25fr 1fr; width:176px; max-width:100%; padding:3px; background:#090909; border:1px solid #505050; border-radius:7px; flex:none }
 #layout span { font:20px/1.15 var(--pixel); padding:3px 6px; border-radius:4px; color:#ccc }
 #layout[aria-checked=false] span:first-child,#layout[aria-checked=true] span:last-child {background:var(--mint);color:#000}
 #layout:hover {border-color:var(--mint)}
-.tools .layouts select { width:auto; min-width:0; max-width:205px; padding:7px 6px }
-@media (max-width:960px) {
-  .tools .layouts { width:100%; order:4 }
-  .tools .layouts select { flex:1 1 0; max-width:210px; font-size:16px; padding:5px 2px }
-  .tools .layouts #layout { width:min(48%,176px) }
+#layout svg, #genLabel {display:none}
+#layout span {margin:0}
+.generation {min-width:0;position:relative}
+.tools .generation select {width:100%;max-width:100%}
+#jump {float:right;max-width:52%;margin:3px 0 0 5px;font-size:16px;padding:6px}
+#advanced .key,#info {clear:both}
+@media screen and (max-width:960px) {
+  .tools>div {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch}
+  .tools #filters {grid-column:1/-1}
+  .tools #search {min-width:0}
+}
+@media screen and (max-width:600px) {
+  .tools>div {grid-template-columns:minmax(0,1fr) auto clamp(94px,28vw,132px)}
+  #layout {width:88px;grid-template-columns:1fr 1fr;min-height:44px;padding:2px}
+  #layout span {font-size:0;display:flex;align-items:center;justify-content:center;padding:0}
+  .grid .slot strong {max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  #layout svg {display:block;width:19px;height:19px}
+  .generation {display:flex;align-items:center}
+  #genLabel {display:flex;align-items:center;justify-content:space-between;width:100%;height:100%;font:16px system-ui;border:1px solid #505050;background:var(--raised);border-radius:10px;padding:0 10px}
+  #genLabel::after {content:"";width:6px;height:6px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-2px) rotate(45deg)}
+  .generation:focus-within {outline:2px solid var(--gold);border-radius:10px}
+  .generation select {position:absolute;inset:0;height:100%;opacity:0}
+  #jump {margin-top:4px;height:34px}
 }
 #advancedTitle { display:none }
 body:has(#jump:not([hidden])) #advancedTitle { display:list-item; color:var(--mint); font:20px var(--pixel); padding:9px 0 }

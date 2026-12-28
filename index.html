@@ -164,16 +164,33 @@ dialog{width:min(95vw,650px);padding:20px 24px}dialog:has(.routes) .portrait{flo
   }
 }
 
-.layouts { display:flex; align-items:center; gap:8px; min-width:0 }
 #layout { display:grid;grid-template-columns:1.25fr 1fr; width:176px; max-width:100%; padding:3px; background:#090909; border:1px solid #505050; border-radius:7px; flex:none }
 #layout span { font:20px/1.15 var(--pixel); padding:3px 6px; border-radius:4px; color:#ccc }
 #layout[aria-checked=false] span:first-child,#layout[aria-checked=true] span:last-child {background:var(--mint);color:#000}
 #layout:hover {border-color:var(--mint)}
-.tools .layouts select { width:auto; min-width:0; max-width:205px; padding:7px 6px }
-@media (max-width:960px) {
-  .tools .layouts { width:100%; order:4 }
-  .tools .layouts select { flex:1 1 0; max-width:210px; font-size:16px; padding:5px 2px }
-  .tools .layouts #layout { width:min(48%,176px) }
+#layout svg, #genLabel {display:none}
+#layout span {margin:0}
+.generation {min-width:0;position:relative}
+.tools .generation select {width:100%;max-width:100%}
+#jump {float:right;max-width:52%;margin:3px 0 0 5px;font-size:16px;padding:6px}
+#advanced .key,#info {clear:both}
+@media screen and (max-width:960px) {
+  .tools>div {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch}
+  .tools #filters {grid-column:1/-1}
+  .tools #search {min-width:0}
+}
+@media screen and (max-width:600px) {
+  .tools>div {grid-template-columns:minmax(0,1fr) auto clamp(94px,28vw,132px)}
+  #layout {width:88px;grid-template-columns:1fr 1fr;min-height:44px;padding:2px}
+  #layout span {font-size:0;display:flex;align-items:center;justify-content:center;padding:0}
+  .grid .slot strong {max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  #layout svg {display:block;width:19px;height:19px}
+  .generation {display:flex;align-items:center}
+  #genLabel {display:flex;align-items:center;justify-content:space-between;width:100%;height:100%;font:16px system-ui;border:1px solid #505050;background:var(--raised);border-radius:10px;padding:0 10px}
+  #genLabel::after {content:"";width:6px;height:6px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-2px) rotate(45deg)}
+  .generation:focus-within {outline:2px solid var(--gold);border-radius:10px}
+  .generation select {position:absolute;inset:0;height:100%;opacity:0}
+  #jump {margin-top:4px;height:34px}
 }
 #advancedTitle { display:none }
 body:has(#jump:not([hidden])) #advancedTitle { display:list-item; color:var(--mint); font:20px var(--pixel); padding:9px 0 }
@@ -299,8 +316,8 @@ body:has(#jump:not([hidden])) #reset { padding:3px 7px; font-size:17px }
 }
 </style><div class="sitenav" role="navigation" aria-label="Tracker pages"><a href="./index.html" aria-current="page">PC Boxes</a><a href="./shiny-living-dex-plan.html">Hunt Log</a><a href="./portal-picks.html">Portals</a></div>
 <header><div><div><div class="eyebrow">NATIONAL POKÉDEX</div><h1>Shiny Dex</h1><p id="total"></p></div><div class="hero" id="hero"></div><div class="progress" id="progress"></div></div></header>
-<div class="tools"><div><div id="filters"></div><input type="search" id="search" placeholder="Find a Pokémon…" aria-label="Search by name, family or National number"><select id="gen" aria-label="Generation"><option value="0">All generations</option></select><div class="layouts"><button type="button" id="layout" role="switch" aria-checked="false" aria-label="Box view in National Dex order" aria-controls="boxes"><span>Regional</span><span>Box</span></button><select id="jump" aria-label="Jump to box" hidden></select></div></div></div>
-<main><details id="advanced" open><summary id="advancedTitle">Hunt filters</summary><div class="key"><select id="bygame" aria-label="Compare available game routes"><option value="">All games</option></select><label><input type="checkbox" id="first" disabled> Top choice only</label><label><input type="checkbox" id="native"> Hide conditional routes</label></div><div id="key" class="key" role="group" aria-label="Hunt availability"></div></details><div class="line" id="info"><span id="result" aria-live="polite"></span><button id="reset">Reset</button></div><div id="boxes"></div>
+<div class="tools"><div><div id="filters"></div><input type="search" id="search" placeholder="Find a Pokémon…" aria-label="Search by name, family or National number"><button type="button" id="layout" role="switch" aria-checked="false" aria-label="Switch between Regional and Box views" aria-controls="boxes"><span title="Regional"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>Regional</span><span title="Box"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M2 2h5v5H2zm7.5 0h5v5h-5zM17 2h5v5h-5zM2 9.5h5v5H2zm7.5 0h5v5h-5zM17 9.5h5v5h-5zM2 17h5v5H2zm7.5 0h5v5h-5zM17 17h5v5h-5z"/></svg>Box</span></button><div class="generation"><span id="genLabel" aria-hidden="true">All gens</span><select id="gen" aria-label="Generation"><option value="0">All generations</option></select></div></div></div>
+<main><select id="jump" aria-label="Jump to box" hidden></select><details id="advanced" open><summary id="advancedTitle">Hunt filters</summary><div class="key"><select id="bygame" aria-label="Compare available game routes"><option value="">All games</option></select><label><input type="checkbox" id="first" disabled> Top choice only</label><label><input type="checkbox" id="native"> Hide conditional routes</label></div><div id="key" class="key" role="group" aria-label="Hunt availability"></div></details><div class="line" id="info"><span id="result" aria-live="polite"></span><button id="reset">Reset</button></div><div id="boxes"></div>
 <footer><p>The red and violet Terastal symbol indicates Scarlet/Violet compatibility. The green Z-A mark indicates Legends: Z-A compatibility. Both apply at species level, including DLC and transfers. Individual forms and transfer directions can have restrictions. <a href="https://www.serebii.net/scarletviolet/unobtainable.shtml">SV exclusions</a> · <a href="https://www.serebii.net/legendsz-a/availablepokemon.shtml">Lumiose</a> · <a href="https://www.serebii.net/legendsz-a/hyperspacepokedex.shtml">Hyperspace</a></p><br>One slot per species. Icons show the default shiny form even if you own a regional variant. “Evolve” reserves a spare for that slot. “Missing” includes species without a repeatable shiny hunt. Locked means no verified US shiny release outside Pokémon GO. Past US events count even if a transfer to HOME is impossible. Release flags apply to species, not individual forms. Owned Pokémon never display a lock. <a href="https://www.serebii.net/shiny.shtml">Release reference</a>. This is a snapshot of your screenshots and reported catches.
 <details><summary>Sprite credits and license</summary>Shiny icons from <a href="https://github.com/darknesspwnsu/pokesprite-v2">PokéSprite v2</a>, based on <a href="https://github.com/msikma/pokesprite">PokéSprite</a> and their contributors. Includes community-made shiny palettes. Pokémon and character artwork belong to their respective rights holders.<pre>#### The MIT License (MIT)
 
@@ -356,6 +373,12 @@ function playable(r){
  return (r.routes||[]).some((t,i)=>(!$('bygame').value||t[0]===$('bygame').value)&&(!$('first').checked||i===0)&&(!$('native').checked||!t[4]))
 }
 const layout=$('layout'), jump=$('jump');
+if(typeof matchMedia==='function'){
+ const small=matchMedia('(max-width:600px)');
+ const resizeSearch=()=>{$('search').placeholder=small.matches?'Search…':'Find a Pokémon…'};
+ resizeSearch();
+ small.addEventListener('change',resizeSearch);
+}
 let boxed=false;
 try {
  const saved=localStorage.getItem('shinyDexLayout');
@@ -412,6 +435,7 @@ function render(){
  const shown=a.filter(r=>matches(r,mode));
  $('result').textContent=shown.length+' shown • Choose a Pokémon to view its summary.';
  layout.setAttribute('aria-checked',String(boxed));
+ $('genLabel').textContent=g?'Gen '+g:'All gens';
  jump.hidden=!boxed;
  const advanced=$('advanced');
  const phone=typeof matchMedia==='function' && matchMedia('(max-width:600px)').matches;
